@@ -1,1 +1,26 @@
-Welcome to the azure-iot-sdk-python wiki!
+# Welcome to the Azure IoT for Python wiki!
+
+This wiki will contain long-form documents related to implementation, design, and motivation surrounding the Azure IoT Python codebase written by the maintainers.
+
+## Notes for Sample Help
+- [Correct use of X-509](./X509_Chain)
+
+## Convention Notes
+- [Use of callbacks](./callbacks)
+
+
+## Implementation Notes
+- [Asynchronous APIs Leveraging Synchronous Code](./Async)
+
+## Testing Notes
+- [Basics of unit-testing](./unittesting_basics)
+- [Examples of different test units](./unittesting_unit_examples)
+- [Unit-testing with asynchronous code](./unittesting_async)
+- [Unit-testing with AbstractBaseClasses](./unittesting_abc)
+- [Advanced pattern: Shared tests via inheritance](./unittesting_inheritance)
+- [Advanced pattern: Mocking APIs that accept callbacks](./unittesting_callback_mock)
+    * Coming soon
+
+## Maintenance Notes
+- [The Azure IoT Namespace Package (azure-iot-nspkg)](./nspkg)
+- [Releasing packages on PyPi](./release)
