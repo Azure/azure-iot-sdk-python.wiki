@@ -144,7 +144,7 @@ class TestFooInstantiation(object):
 ```
 
 
-## Class response to an external event - `<class name> - EVENT: <event name>`
+## Class response to an external event - `<class name> - OCCURANCE: <event name>`
 
 This unit is used in order to cover any handler methods of a class that respond to an externally triggered event.
 
@@ -163,7 +163,7 @@ class Foo(object):
 
 ### Test Example
 ```python
-@pytest.mark.describe("Foo - EVENT: HTTP Request Received")
+@pytest.mark.describe("Foo - OCCURANCE: HTTP Request Received")
 class TestFooHttpRequestReceived(object):
     @pytest.mark.it("Increments the request counter")
     def test_increments_counter(self):

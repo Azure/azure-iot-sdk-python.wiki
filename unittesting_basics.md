@@ -45,7 +45,7 @@ This decorator is used for a test class to "describe" the unit that is under tes
 | Function called under a certain condition         | `.<function name>() -- <condition>`               |
 | Class                                             | `<class name>`                                    |
 | Specific aspect of a class                        | `<class name> - <aspect>`                         |
-| Class response to an external event               | `<class name> - EVENT: <event name>`              |
+| Class response to an external event               | `<class name> - OCCURANCE: <event name>`              |
 | Method in a class                                 | `<class name> - .<method name>()`                 |
 | Method in a class called under a cerain condition | `<class name> - .<method name>() -- <condition>`  |
 
