@@ -54,7 +54,7 @@ For any other type of verification there is another argument named `root-verify`
 
 To make the samples or real code work there are certain conventions that need to be kept in mind. These rules are not super intuitive by nature and hence they have been mentioned here. The simple rule to keep in mind is :-
 
-* The common name of a certificate can not have any spaces within them.
+* The common name of a certificate can not have any spaces within them. The reason begin the **common name is equal to the device_id** and neither of these can have spaces or blanks.
 * When using the creation script to generate a verification certificate then the common name is equal to the nonce.
 
 ### IoTHub Telemetry Operations
