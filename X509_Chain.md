@@ -27,12 +27,12 @@ The script expects an environment variable named `OPENSSL_CONF` to be already de
 ##### Default usage for a chain with 1 leaf certificate
 
 ```
-python create_x509_chain.py "leviosa" --ca-password "hogwarts" --intermediate-password "hogwartsi" --device-password "hogwartsd"
+python create_x509_chain_crypto.py "leviosa" --ca-password "hogwarts" --intermediate-password "hogwartsi" --device-password "hogwartsd"
 ```
 
 ##### Usage for a chain with 3 leaf certificates
 ```
-python create_x509_chain.py "leviosa" --ca-password "hogwarts" --intermediate-password "hogwartsi" --device-password "hogwartsd" --device-count "3"
+python create_x509_chain_crypto.py "nox" --ca-password "hogwarts" --intermediate-password "hogwartsi" --device-password "hogwartsd" --device-count "3"
 ```
 
 ## Usage for producing verification cert
@@ -42,12 +42,12 @@ Depending on what sample we are trying to run the root/ca certificate may need t
 #### Example usage for root verification
 The default verification is done for root. The argument named `root-verify` need not be entered as by default this is `True`.
 ```
-python create_x509_chain.py "leviosa" --ca-password "hogwarts" --mode verification --nonce 5D153F73D0B6054A26DE56B3CA7398D459802706C4B05883
+python create_x509_chain_crypto.py "patronum" --mode verification --issuer-password "hogwartsi" --nonce FED91F9C8F8CC856F8A0187CD2498B97888F3D0BB57C604B
 ```
 #### Example usage for intermediate verification
 For any other type of verification there is another argument named `root-verify` which should be `False`.
 ```
- python create_x509_chain.py "locomotor" --intermediate-password "hogwartsi" --mode verification --root-verify False --nonce E0EEED4F26506B4868BFA3B233B5A7DFB48A745DB0D3E8BC
+python create_x509_chain_crypto.py "expecto" --mode verification --root-verify false --issuer-password "hogwartsi" --nonce FAA0984FB5E3C004B16613AE40B981D2FC3A30D8E9982CDF
 ```
 
 # Pointers for samples
