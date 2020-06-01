@@ -42,12 +42,12 @@ Depending on what sample we are trying to run the root/ca certificate may need t
 #### Example usage for root verification
 The default verification is done for root. The argument named `root-verify` need not be entered as by default this is `True`.
 ```
-python create_x509_chain_crypto.py "patronum" --mode verification --issuer-password "hogwartsi" --nonce FED91F9C8F8CC856F8A0187CD2498B97888F3D0BB57C604B
+python create_x509_chain_crypto.py "leviosa" --mode verification --issuer-password "hogwarts" --nonce 3189FC796AB321C17F0A74011E72C64E9FD98FECE90AE0E5
 ```
 #### Example usage for intermediate verification
 For any other type of verification there is another argument named `root-verify` which should be `False`.
 ```
-python create_x509_chain_crypto.py "expecto" --mode verification --root-verify false --issuer-password "hogwartsi" --nonce FAA0984FB5E3C004B16613AE40B981D2FC3A30D8E9982CDF
+python create_x509_chain_crypto.py "leviosa" --mode verification --issuer-password "hogwartsi" --nonce 1CA27CF9052136A642764D0EA87A943DE67F8203AD1D4B2D --root-verify False
 ```
 
 # Pointers for samples
