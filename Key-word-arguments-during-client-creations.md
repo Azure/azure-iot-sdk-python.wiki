@@ -25,6 +25,10 @@ Our `azure-iot-device` package offers various key-word arguments aka `kwargs` to
 | sastoken_ttl             | :heavy_check_mark:            | :x:                          | :heavy_check_mark:        | :heavy_check_mark:           |
 | keep_alive               | :heavy_check_mark:            | :heavy_check_mark:           | :heavy_check_mark:        | :heavy_check_mark:           |
 
+## example
+```python
+device_client = IoTHubDeviceClient.create_from_connection_string(conn_str, websockets=True)
+```
 
 # kwargs usage for provisioning client creation APIs 
 
@@ -37,3 +41,15 @@ Our `azure-iot-device` package offers various key-word arguments aka `kwargs` to
 | proxy_options            | :heavy_check_mark:           | :heavy_check_mark:        |
 | sastoken_ttl             | :x:                          | :heavy_check_mark:        |
 | keep_alive               | :heavy_check_mark:           | :heavy_check_mark:        |
+
+
+## example
+```python
+provisioning_device_client = ProvisioningDeviceClient.create_from_symmetric_key(
+        provisioning_host=provisioning_host,
+        registration_id=registration_id,
+        id_scope=id_scope,
+        symmetric_key=symmetric_key,
+        keep_alive=65
+)
+```
