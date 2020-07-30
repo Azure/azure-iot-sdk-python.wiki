@@ -11,6 +11,7 @@ This wiki will contain long-form documents related to implementation, design, an
 
 ## Implementation Notes
 - [Asynchronous APIs Leveraging Synchronous Code](./Async)
+- [Various kwargs for client creation methods](./key-word-arguments-during-client-creations)
 
 ## Testing Notes
 - [Basics of unit-testing](./unittesting_basics)
