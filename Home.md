@@ -8,6 +8,7 @@ This wiki will contain long-form documents related to implementation, design, an
 
 ## Convention Notes
 - [Use of callbacks](./callbacks)
+- [Logging levels](./logging_levels)
 
 ## Implementation Notes
 - [Asynchronous APIs Leveraging Synchronous Code](./Async)
