@@ -58,6 +58,10 @@ To make the samples or real code work there are certain conventions that need to
 
 * The common name of a certificate can not have any spaces within them. The reason begin the **common name is equal to the device_id** and neither of these can have spaces or blanks.
 * When using the creation script to generate a verification certificate then the common name is equal to the nonce.
+* For all samples involving X509 in this repository, the environment variables
+  * `X509_CERT_FILE` refers to the device/leaf cert (may OR may not be appended by other certs in chain based on scenario)
+  * `X509_KEY_FILE` refers to device/leaf key
+  * `PASS_PHRASE` refers to the password for device/leaf cert
 
 ### IoTHub Telemetry Operations
 
