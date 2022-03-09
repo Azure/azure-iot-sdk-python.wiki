@@ -146,15 +146,15 @@ We can verify that it is running by trying to access the internet with `curl`. T
 
 SOCKS5 (With Auth)
 ```
-curl -x socks5://{username}:{password}@127.0.0.1:1080 https://httpbin.org/ip
+curl --proxy socks5://127.0.0.1:1080 --proxy-user <username> https://httpbin.org/ip
 ```
 SOCKS5 (No Auth)
 ```
-curl -x socks5://127.0.0.1:1080 https://httpbin.org/ip
+curl --proxy socks5://127.0.0.1:1080 https://httpbin.org/ip
 ```
 SOCKS4
 ```
-curl -x socks4://127.0.0.1:1080 https://httpbin.org/ip
+curl ---proxy socks4://127.0.0.1:1080 https://httpbin.org/ip
 ```
 
 When you are done, you can stop the proxy server with
