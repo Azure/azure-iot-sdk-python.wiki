@@ -23,6 +23,7 @@ This wiki will contain long-form documents related to implementation, design, an
 - [Advanced pattern: Shared tests via inheritance](./unittesting_inheritance)
 - [Advanced pattern: Mocking APIs that accept callbacks](./unittesting_callback_mock)
     * Coming soon
+- [Manual Testing of Proxies](./Manual-Testing-of-Proxies)
 
 ## Maintenance Notes
 - [The Azure IoT Namespace Package (azure-iot-nspkg)](./nspkg)
