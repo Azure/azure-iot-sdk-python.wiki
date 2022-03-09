@@ -1,4 +1,4 @@
-Setting up manual testing scenarios involving proxies can be surprisingly difficult. This page contains some recommended tools and configurations to help make this easier.
+Setting up manual testing scenarios involving proxies can be surprisingly difficult. This page contains some recommended tools and configurations to help make this easier. These examples assume use of Unix.
 
 ## HTTP/HTTPS Proxy
 
@@ -60,6 +60,104 @@ When you are done, you can stop the proxy server with
 sudo service squid stop
 ```
 
-## SOCKS4 Proxy
+## SOCKS4/SOCKS5 Proxy
 
-## SOCKS 5 Proxy
+### Setting up
+Setting up a SOCKS4 or SOCKS5 proxy can be done via dante. Dante can be installed with
+```
+sudo apt-get install dante-server
+```
+
+Rather than using a new series of users/passwords like the Squid server mentioned above, Dante will use authentication from your Linux operating system, using the username/passwords from your OS to log in to the proxy server. Note that use of authentication is only compatible with SOCKS5.
+
+Once dante is installed, you will need to edit the configuration file. It can be found at `/etc/danted.conf`
+
+### Recommended danted.conf file (SOCKS5 - No Auth)
+```
+logoutput: syslog
+user.privileged: root
+internal: 0.0.0.0 port=1080
+external: eth0
+socksmethod: none
+clientmethod: none
+
+client pass {
+	from: 0.0.0.0/0 to: 0.0.0.0/0
+	log: connect disconnect error
+}
+
+socks pass {
+	from: 0.0.0.0/0 to: 0.0.0.0/0
+	log: connect disconnect error
+	proxyprotocol: socks_v5
+}
+```
+
+### Recommended danted.conf file (SOCKS5 - Auth)
+```
+logoutput: syslog
+user.privileged: root
+internal: 0.0.0.0 port=1080
+external: eth0
+socksmethod: username
+clientmethod: username
+
+client pass {
+	from: 0.0.0.0/0 to: 0.0.0.0/0
+	log: connect disconnect error
+}
+
+socks pass {
+	from: 0.0.0.0/0 to: 0.0.0.0/0
+	log: connect disconnect error
+	proxyprotocol: socks_v5
+}
+```
+
+### Recommended danted.conf file (SOCKS4)
+```
+logoutput: syslog
+user.privileged: root
+internal: 0.0.0.0 port=1080
+external: eth0
+socksmethod: none
+clientmethod: none
+
+client pass {
+	from: 0.0.0.0/0 to: 0.0.0.0/0
+	log: connect disconnect error
+}
+
+socks pass {
+	from: 0.0.0.0/0 to: 0.0.0.0/0
+	log: connect disconnect error
+	proxyprotocol: socks_v4
+}
+```
+
+### Testing
+
+Now simply start the proxy up
+```
+sudo service danted start
+```
+
+We can verify that it is running by trying to access the internet with `curl`. These commands should return your IP
+
+SOCKS5 (With Auth)
+```
+curl -x socks5://{username}:{password}@127.0.0.1:1080 https://httpbin.org/ip
+```
+SOCKS5 (No Auth)
+```
+curl -x socks5://127.0.0.1:1080 https://httpbin.org/ip
+```
+SOCKS4
+```
+curl -x socks4://127.0.0.1:1080 https://httpbin.org/ip
+```
+
+When you are done, you can stop the proxy server with
+```
+sudo service danted stop
+```
